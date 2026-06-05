@@ -6,9 +6,9 @@ export default function Loading() {
           <div className="h-12 w-12 animate-spin rounded-full border-2 border-border border-t-accent" />
           <div className="space-y-2">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-              GutGuard
+              Floréa
             </p>
-            <p className="text-lg text-foreground">Premium Experience wird geladen</p>
+            <p className="text-lg text-foreground">Floréa Experience wird geladen</p>
           </div>
         </div>
       </div>

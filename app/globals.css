@@ -49,38 +49,38 @@
 }
 
 :root {
-  --background: #f7f7f4;
-  --foreground: #111111;
-  --card: #ffffff;
-  --card-foreground: #111111;
-  --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #111111;
-  --primary-foreground: #f7f7f4;
-  --secondary: #efefe8;
-  --secondary-foreground: #2b2b2b;
-  --muted: #f0f0ea;
-  --muted-foreground: #66665d;
-  --accent: #6a7f3d;
-  --accent-foreground: #f7f7f4;
+  --background: #f5efe6;
+  --foreground: #221815;
+  --card: #fffaf4;
+  --card-foreground: #221815;
+  --popover: #fffaf4;
+  --popover-foreground: #221815;
+  --primary: #221815;
+  --primary-foreground: #f9f4ec;
+  --secondary: #efe5d7;
+  --secondary-foreground: #3d2b25;
+  --muted: #f1e8dc;
+  --muted-foreground: #79685e;
+  --accent: #be9246;
+  --accent-foreground: #fff9f1;
   --destructive: #9f2d2d;
-  --border: #ddddd4;
-  --input: #e5e5dd;
-  --ring: #93a85a;
-  --chart-1: #111111;
-  --chart-2: #2b2b2b;
-  --chart-3: #6a7f3d;
-  --chart-4: #93a85a;
-  --chart-5: #c6ceb0;
+  --border: #deceba;
+  --input: #e8dccd;
+  --ring: #c7a15f;
+  --chart-1: #221815;
+  --chart-2: #4c352d;
+  --chart-3: #be9246;
+  --chart-4: #d4b072;
+  --chart-5: #e9d6b5;
   --radius: 1.35rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #111111;
-  --sidebar-primary: #111111;
-  --sidebar-primary-foreground: #f7f7f4;
-  --sidebar-accent: #f0f0ea;
-  --sidebar-accent-foreground: #2b2b2b;
-  --sidebar-border: #ddddd4;
-  --sidebar-ring: #93a85a;
+  --sidebar: #fffaf4;
+  --sidebar-foreground: #221815;
+  --sidebar-primary: #221815;
+  --sidebar-primary-foreground: #f9f4ec;
+  --sidebar-accent: #f1e8dc;
+  --sidebar-accent-foreground: #3d2b25;
+  --sidebar-border: #deceba;
+  --sidebar-ring: #c7a15f;
 }
 
 .dark {
@@ -129,13 +129,14 @@
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(circle at top left, rgba(147, 168, 90, 0.11), transparent 22rem),
-      radial-gradient(circle at top right, rgba(17, 17, 17, 0.05), transparent 26rem);
+      radial-gradient(circle at top left, rgba(190, 146, 70, 0.18), transparent 24rem),
+      radial-gradient(circle at top right, rgba(94, 64, 49, 0.08), transparent 28rem),
+      linear-gradient(180deg, rgba(255, 250, 244, 0.85), rgba(245, 239, 230, 0.92));
   }
 
   ::selection {
-    background: rgba(106, 127, 61, 0.18);
-    color: #111111;
+    background: rgba(190, 146, 70, 0.22);
+    color: #221815;
   }
 
   h1,
@@ -164,7 +165,7 @@
   }
 
   .eyebrow {
-    @apply inline-flex items-center rounded-full border border-border bg-white/80 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground;
+    @apply inline-flex items-center rounded-full border border-border bg-white/75 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground;
   }
 
   .section-heading {
@@ -176,7 +177,7 @@
   }
 
   .premium-card {
-    @apply rounded-[2rem] border border-border/80 bg-white/88 shadow-[0_20px_70px_-40px_rgba(17,17,17,0.32)] backdrop-blur;
+    @apply rounded-[2rem] border border-border/80 bg-white/82 shadow-[0_24px_80px_-42px_rgba(34,24,21,0.32)] backdrop-blur;
   }
 
   .animate-fade-up {

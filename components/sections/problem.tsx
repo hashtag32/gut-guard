@@ -19,7 +19,7 @@ const painPoints = [
     icon: FlaskConical,
     title: 'Science-first statt Lautsprecher-Marketing',
     description:
-      'GutGuard kommuniziert bewusst reduziert: klare Formel, klarer Nutzen, klares Ritual.',
+      'Floréa kommuniziert bewusst reduziert: klare Formel, klarer Nutzen, klares Ritual.',
   },
   {
     icon: ShieldCheck,
@@ -35,7 +35,7 @@ export function ProblemSection() {
       <div className="site-shell">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <div className="space-y-5">
-            <span className="eyebrow">Weshalb GutGuard</span>
+            <span className="eyebrow">Weshalb Floréa</span>
             <h2 className="section-heading">
               Entwickelt für Menschen, die Leistung ernst nehmen und Reibung
               minimieren wollen.

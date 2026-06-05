@@ -78,7 +78,7 @@ export function CartDrawer() {
               <div className="space-y-2">
                 <p className="text-lg">Dein Warenkorb ist noch leer.</p>
                 <p className="text-sm leading-6 text-muted-foreground">
-                  Sobald du GutGuard hinzufügst, erscheint hier dein Checkout.
+                  Sobald du Floréa hinzufügst, erscheint hier dein Checkout.
                 </p>
               </div>
             </div>
@@ -91,7 +91,7 @@ export function CartDrawer() {
                 >
                   <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[1.5rem] bg-secondary p-3">
                     <img
-                      src="/images/gutguard-product.png"
+                      src="/images/florea-box-bottle.png"
                       alt={item.product.name}
                       className="h-full w-full object-contain"
                     />

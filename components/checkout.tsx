@@ -45,7 +45,7 @@ export default function Checkout({ productId, quantity, onClose }: CheckoutProps
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 Secure Checkout
               </p>
-              <h2 className="text-lg sm:text-xl">GutGuard Bestellung</h2>
+              <h2 className="text-lg sm:text-xl">Floréa Bestellung</h2>
             </div>
           </div>
 
@@ -82,8 +82,8 @@ export default function Checkout({ productId, quantity, onClose }: CheckoutProps
               </p>
               <div className="rounded-[1.75rem] bg-white p-5">
                 <img
-                  src="/images/gutguard-product.png"
-                  alt="GutGuard Produkt"
+                  src="/images/florea-box-bottle.png"
+                  alt="Floréa Produkt"
                   className="mx-auto h-auto w-full max-w-[10rem] object-contain"
                 />
               </div>

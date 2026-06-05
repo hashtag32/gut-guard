@@ -26,7 +26,7 @@ export function PricingSection() {
     }).format(cents / 100)
 
   return (
-    <section className="section-space bg-[#111111] text-[#f7f7f4]">
+    <section className="section-space bg-[#221815] text-[#f9f4ec]">
       <div className="site-shell">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div className="space-y-5">
@@ -42,23 +42,22 @@ export function PricingSection() {
             </p>
           </div>
 
-          <div className="rounded-[2.5rem] bg-[#f7f7f4] p-6 text-[#111111] shadow-[0_30px_90px_-40px_rgba(0,0,0,0.55)] sm:p-8">
+          <div className="rounded-[2.5rem] bg-[#f9f4ec] p-6 text-[#221815] shadow-[0_30px_90px_-40px_rgba(0,0,0,0.55)] sm:p-8">
             <div className="grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-center">
-              <div className="rounded-[2rem] bg-[#eef0e8] p-6">
+              <div className="rounded-[2rem] bg-[#f0e7dc] p-3">
                 <img
-                  src="/images/gutguard-product.png"
+                  src="/images/florea-box-bottle.png"
                   alt={product.name}
-                  className="mx-auto h-auto w-full max-w-[12rem] object-contain"
+                  className="mx-auto h-auto w-full rounded-[1.5rem] object-cover"
                 />
               </div>
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-                  GutGuard Daily
+                  Floréa Daily
                 </p>
                 <h3 className="mt-2 text-3xl">{product.name}</h3>
                 <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                  Premium Oreganoöl-Kapseln für eine ruhige, moderne
-                  Proteinshake-Routine.
+                  Premium Oreganoöl-Kapseln für eine ruhige, moderne Proteinshake-Routine.
                 </p>
               </div>
             </div>

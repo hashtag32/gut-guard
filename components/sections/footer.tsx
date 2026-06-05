@@ -2,7 +2,7 @@ import { BrandLogo } from '@/components/brand-logo'
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/80 bg-[#efefe8] py-10">
+    <footer className="border-t border-border/80 bg-[#eadfce] py-10">
       <div className="site-shell">
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="space-y-4">
@@ -30,7 +30,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 border-t border-border/80 pt-6 text-sm text-muted-foreground">
-          © {new Date().getFullYear()} GutGuard. Protein rein. Wohlfühlen bleibt.
+          © {new Date().getFullYear()} Floréa. Protein rein. Wohlfühlen bleibt.
         </div>
       </div>
     </footer>

@@ -17,7 +17,7 @@ const logoSvg = (variant = 'light') => {
   const subColor = COLORS.green
   const markFill = variant === 'dark' ? COLORS.white : COLORS.black
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GutGuard logo">
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Floréa logo">
   <rect width="1200" height="420" fill="${variant === 'dark' ? COLORS.black : COLORS.white}"/>
   <g transform="translate(56 56)">
     <g transform="translate(0 0)">
@@ -31,7 +31,7 @@ const logoSvg = (variant = 'light') => {
       <rect x="142" y="82" width="83" height="24" rx="12" fill="${COLORS.green}"/>
       <path d="M285 12.5C285 5.59644 290.596 0 297.5 0H330V57C330 74.6731 315.673 89 298 89H285V12.5Z" fill="${textColor}"/>
       <path d="M0 226H30V242C30 259.673 44.3269 274 62 274H268C296.718 274 320 296.282 320 325V336H57.5C25.7596 336 0 310.24 0 278.5V226Z" fill="${textColor}"/>
-      <text x="0" y="170" font-family="Inter, Arial, sans-serif" font-size="108" font-weight="700" letter-spacing="-3" fill="${textColor}">GutGuard</text>
+      <text x="0" y="170" font-family="Inter, Arial, sans-serif" font-size="108" font-weight="700" letter-spacing="-3" fill="${textColor}">Floréa</text>
       <text x="4" y="232" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="8" fill="${COLORS.green}">OREGANOÖL-KAPSELN</text>
     </g>
   </g>
@@ -59,7 +59,7 @@ const ogSvg = `<?xml version="1.0" encoding="UTF-8"?>
       <path d="M127 302.8C159.4 289.5 182.8 263.8 188.8 226.7L137.7 294.7C134.7 298.6 131.2 301.7 127 302.8Z" fill="${COLORS.white}"/>
     </g>
     <g transform="translate(270 98)">
-      <text x="0" y="96" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="${COLORS.black}">GutGuard</text>
+      <text x="0" y="96" font-family="Inter, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-3" fill="${COLORS.black}">Floréa</text>
       <text x="2" y="154" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="8" fill="${COLORS.green}">OREGANOÖL-KAPSELN</text>
       <text x="0" y="246" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="500" fill="${COLORS.charcoal}">Premium Oreganoöl-Kapseln für moderne Gesundheit.</text>
       <text x="0" y="292" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="500" fill="${COLORS.charcoal}">Minimalistisch. Vertrauenswürdig. Für den Alltag gemacht.</text>

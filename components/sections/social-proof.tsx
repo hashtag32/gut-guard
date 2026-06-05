@@ -5,7 +5,7 @@ import { Star } from 'lucide-react'
 const reviews = [
   {
     name: 'Luca, Kraftsport',
-    text: 'Wirkt wie eine Marke, die man gern offen im Regal stehen hat. Ruhig, sauber und nicht wie ein klassisches Supplement.',
+    text: 'Wirkt wie eine Marke, die man gern offen im Regal stehen hat. Warm, hochwertig und nicht wie ein klassisches Supplement.',
   },
   {
     name: 'Miriam, Hybrid Athlete',
@@ -19,7 +19,7 @@ const reviews = [
 
 export function SocialProof() {
   return (
-    <section id="bewertungen" className="section-space bg-[#efefe8]">
+    <section id="bewertungen" className="section-space bg-[#eadfce]">
       <div className="site-shell">
         <div className="space-y-5 text-center">
           <span className="eyebrow">Reviews</span>
@@ -33,7 +33,15 @@ export function SocialProof() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="premium-card overflow-hidden p-3">
+            <img
+              src="/images/florea-lifestyle.png"
+              alt="Lifestyle-Szene mit Floréa"
+              className="h-full w-full rounded-[1.75rem] object-cover"
+            />
+          </div>
+          <div className="grid gap-5">
           {reviews.map((review, index) => (
             <article
               key={review.name}
@@ -53,6 +61,7 @@ export function SocialProof() {
               </p>
             </article>
           ))}
+          </div>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react'
 
 const faqs = [
   {
-    question: 'Für wen ist GutGuard gedacht?',
+    question: 'Für wen ist Floréa gedacht?',
     answer:
       'Für Menschen, die regelmässig Proteinshakes trinken und eine reduzierte, vertrauenswürdige Nahrungsergänzung in ihre tägliche Routine integrieren möchten.',
   },
@@ -36,7 +36,7 @@ export function FAQSection() {
           <div className="space-y-5">
             <span className="eyebrow">FAQ</span>
             <h2 className="section-heading max-w-2xl">
-              Klar formulierte Antworten für eine Marke, die auf Einfachheit setzt.
+              Klar formulierte Antworten für eine Marke, die auf Wohlgefühl und Einfachheit setzt.
             </h2>
             <p className="section-copy">
               Die FAQ übernimmt dieselbe Haltung wie das restliche Erlebnis:

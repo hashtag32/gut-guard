@@ -10,15 +10,15 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://gut-guard-six.vercel.app'),
+  metadataBase: new URL('https://florea.vercel.app'),
   title: {
-    default: 'GutGuard | Protein rein. Wohlfühlen bleibt.',
-    template: '%s | GutGuard',
+    default: 'Floréa | Protein rein. Wohlfühlen bleibt.',
+    template: '%s | Floréa',
   },
   description:
     'Die Oreganoöl-Kapsel für Menschen, die regelmäßig Proteinshakes trinken. Premium, minimalistisch und für moderne Fitness-Routinen gemacht.',
-  keywords: ['GutGuard', 'Oreganoöl', 'Nahrungsergänzung', 'Fitness', 'Gesundheit', 'Premium'],
-  authors: [{ name: 'GutGuard' }],
+  keywords: ['Floréa', 'Oreganoöl', 'Nahrungsergänzung', 'Fitness', 'Gesundheit', 'Premium'],
+  authors: [{ name: 'Floréa' }],
   manifest: '/manifest.json',
   icons: {
     icon: [
@@ -34,25 +34,25 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'de_DE',
     url: '/',
-    siteName: 'GutGuard',
+    siteName: 'Floréa',
     images: [
       {
-        url: '/brand/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'GutGuard Premium Brand Visual',
+        url: '/images/florea-collage.png',
+        width: 1024,
+        height: 1536,
+        alt: 'Floréa Premium Brand Visual',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/brand/og-image.png'],
+    images: ['/images/florea-collage.png'],
   },
   category: 'health',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f7f7f4',
+  themeColor: '#f5efe6',
   width: 'device-width',
   initialScale: 1,
 }
