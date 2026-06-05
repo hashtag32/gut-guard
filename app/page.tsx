@@ -14,14 +14,14 @@ export default function Home() {
     <>
       <Header />
       <CartDrawer />
-      <main>
+      <main className="overflow-hidden">
         <HeroSection />
         <ProblemSection />
-        <SolutionSection />
         <ProductShowcase />
+        <SolutionSection />
         <SocialProof />
-        <FAQSection />
         <PricingSection />
+        <FAQSection />
       </main>
       <Footer />
     </>

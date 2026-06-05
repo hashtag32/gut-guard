@@ -1,49 +1,70 @@
 'use client'
 
-import { Leaf, Pill, Dumbbell } from 'lucide-react'
+import { Dumbbell, Leaf, ShieldPlus, Sparkles } from 'lucide-react'
 
-const solutions = [
+const pillars = [
   {
     icon: Leaf,
-    title: 'Natürliches Oreganoöl',
-    description: 'Hochwertige Inhaltsstoffe aus der Natur für dein Wohlbefinden.',
+    title: 'Oregano-inspirierter Gesundheitsfokus',
+    description:
+      'Die visuelle Sprache und Produktidee bleiben nah an Natürlichkeit, ohne in Esoterik abzudriften.',
   },
   {
-    icon: Pill,
-    title: 'Einfach 1 Kapsel täglich',
-    description: 'Unkompliziert in deine tägliche Routine integrierbar.',
+    icon: ShieldPlus,
+    title: 'Vertrauenswürdige Premium-Anmutung',
+    description:
+      'Schwarz, Off-White und kontrollierte Grünakzente kommunizieren Ruhe, Qualität und Klarheit.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Minimalistisch wie eine gute Routine',
+    description:
+      'Wenig Ablenkung, viel Weissraum und elegante Hierarchien machen jede Interaktion leicht verständlich.',
   },
   {
     icon: Dumbbell,
-    title: 'Perfekt für Fitness und Alltag',
-    description: 'Entwickelt für alle, die aktiv leben und auf sich achten.',
+    title: 'Gemacht für aktive Menschen',
+    description:
+      'Die Marke spricht Menschen an, die sich zwischen Gym, Arbeit und Alltag auf zuverlässige Gewohnheiten verlassen.',
   },
 ]
 
 export function SolutionSection() {
   return (
-    <section className="py-24 md:py-32 px-6 bg-foreground text-background">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-center mb-6">
-          Entwickelt für deine Routine
-        </h2>
-        <p className="text-center text-background/70 max-w-2xl mx-auto mb-16">
-          GutGuard unterstützt eine angenehme Verdauung - ideal für den Alltag von Proteinshake-Trinkern.
-        </p>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {solutions.map((solution, index) => (
-            <div
-              key={index}
-              className="group p-8 rounded-3xl bg-background/5 hover:bg-background/10 transition-colors duration-300"
-            >
-              <div className="w-14 h-14 rounded-2xl bg-background/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <solution.icon className="w-7 h-7" />
-              </div>
-              <h3 className="text-xl font-medium mb-3">{solution.title}</h3>
-              <p className="text-background/70 leading-relaxed">{solution.description}</p>
-            </div>
-          ))}
+    <section id="vorteile" className="section-space bg-[#111111] text-[#f7f7f4]">
+      <div className="site-shell">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <div className="space-y-5">
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white/60">
+              Benefits
+            </span>
+            <h2 className="section-heading max-w-2xl">
+              Premium Supplement Brand, ohne den typischen Supplement-Look.
+            </h2>
+            <p className="max-w-xl text-base leading-7 text-white/70 sm:text-lg">
+              GutGuard verbindet Fitness, wissenschaftliche Klarheit und
+              Apple-inspirierte Reduktion zu einer Oberfläche, die Vertrauen
+              ohne Übertreibung aufbaut.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {pillars.map((pillar, index) => (
+              <article
+                key={pillar.title}
+                className="rounded-[2rem] border border-white/10 bg-white/5 p-7 backdrop-blur"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#93A85A]">
+                  <pillar.icon className="size-5" />
+                </div>
+                <h3 className="mt-6 text-xl text-white">{pillar.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-white/65">
+                  {pillar.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

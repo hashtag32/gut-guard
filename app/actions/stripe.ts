@@ -10,7 +10,7 @@ export async function startCheckoutSession(productId: string, quantity: number =
   }
 
   const session = await stripe.checkout.sessions.create({
-    ui_mode: 'embedded_page',
+    ui_mode: 'embedded',
     redirect_on_completion: 'never',
     line_items: [
       {
@@ -26,6 +26,7 @@ export async function startCheckoutSession(productId: string, quantity: number =
       },
     ],
     mode: 'payment',
+    return_url: `${process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'}/?checkout=success`,
   })
 
   if (!session.client_secret) {

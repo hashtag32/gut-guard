@@ -1,45 +1,68 @@
 'use client'
 
-import { Coffee, Frown, AlertCircle } from 'lucide-react'
+import { Activity, CircleAlert, FlaskConical, ShieldCheck } from 'lucide-react'
 
-const problems = [
+const painPoints = [
   {
-    icon: Coffee,
-    title: 'Proteinshake am Morgen',
-    description: 'Du startest fit in den Tag mit deinem Shake.',
+    icon: Activity,
+    title: 'Trainingsfokus statt Bauchthema',
+    description:
+      'Wenn dein Ernährungsplan präzise ist, sollte sich dein Tagesgefühl genauso präzise anfühlen.',
   },
   {
-    icon: AlertCircle,
-    title: 'Völlegefühl im Alltag',
-    description: 'Doch dann macht sich ein unangenehmes Gefühl breit.',
+    icon: CircleAlert,
+    title: 'Proteinroutinen haben Nebenwirkungen',
+    description:
+      'Regelmässige Shakes gehören für viele dazu. Das Wohlbefinden danach nicht immer.',
   },
   {
-    icon: Frown,
-    title: 'Unangenehmes Bauchgefühl',
-    description: 'Blähungen und Unwohlsein begleiten dich durch den Tag.',
+    icon: FlaskConical,
+    title: 'Science-first statt Lautsprecher-Marketing',
+    description:
+      'GutGuard kommuniziert bewusst reduziert: klare Formel, klarer Nutzen, klares Ritual.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Vertrauen entsteht durch Einfachheit',
+    description:
+      'Weniger Reiz. Mehr Ruhe. Eine Kapsel, die sich in moderne Gesundheitsroutinen einfügt.',
   },
 ]
 
 export function ProblemSection() {
   return (
-    <section id="problem" className="py-24 md:py-32 px-6">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-center mb-16">
-          Kennst du das?
-        </h2>
-        
-        <div className="grid md:grid-cols-3 gap-8">
-          {problems.map((problem, index) => (
-            <div
-              key={index}
-              className="group p-8 rounded-3xl bg-muted/50 hover:bg-muted transition-colors duration-300"
+    <section id="wirkung" className="section-space">
+      <div className="site-shell">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+          <div className="space-y-5">
+            <span className="eyebrow">Weshalb GutGuard</span>
+            <h2 className="section-heading">
+              Entwickelt für Menschen, die Leistung ernst nehmen und Reibung
+              minimieren wollen.
+            </h2>
+          </div>
+          <p className="section-copy">
+            Die Marke folgt derselben Logik wie deine Routine: weniger
+            Komplexität, mehr Verlässlichkeit. Premium bedeutet hier nicht
+            laut, sondern durchdacht.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {painPoints.map((item, index) => (
+            <article
+              key={item.title}
+              className="premium-card animate-fade-up p-7"
+              style={{ animationDelay: `${index * 90}ms` }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-background flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <problem.icon className="w-7 h-7" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-accent">
+                <item.icon className="size-5" />
               </div>
-              <h3 className="text-xl font-medium mb-3">{problem.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{problem.description}</p>
-            </div>
+              <h3 className="mt-6 text-xl">{item.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                {item.description}
+              </p>
+            </article>
           ))}
         </div>
       </div>

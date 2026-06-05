@@ -1,50 +1,72 @@
 'use client'
 
-import { Award, Sparkles, Clock, Target } from 'lucide-react'
-
-const benefits = [
-  { icon: Award, label: 'Premium Qualität' },
-  { icon: Sparkles, label: 'Einfache Einnahme' },
-  { icon: Clock, label: 'Alltagstauglich' },
-  { icon: Target, label: 'Für Proteinshake-Trinker' },
+const facts = [
+  ['60', 'Kapseln pro Packung'],
+  ['1', 'Kapsel pro Tag'],
+  ['3990', 'Euro UVP als klare Einzelpackung'],
 ]
 
 export function ProductShowcase() {
   return (
-    <section className="py-24 md:py-32 px-6 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="relative order-2 lg:order-1">
-            <div className="aspect-square max-w-lg mx-auto relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-muted to-transparent rounded-full" />
-              <img
-                src="/images/gutguard-product.png"
-                alt="GutGuard Produkt"
-                className="w-full h-full object-contain relative z-10 drop-shadow-2xl"
-              />
+    <section id="produkt" className="section-space overflow-hidden">
+      <div className="site-shell">
+        <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="order-2 space-y-8 lg:order-1">
+            <span className="eyebrow">Produkt Showcase</span>
+            <div className="space-y-5">
+              <h2 className="section-heading">
+                Eine Produktpräsentation mit der Ruhe eines Premium-Tech-Launches.
+              </h2>
+              <p className="section-copy">
+                GutGuard wird nicht wie ein klassisches Hardcore-Supplement
+                inszeniert, sondern wie ein bewusst gestaltetes Daily Essential:
+                präzise, modern und hochwertig.
+              </p>
             </div>
-          </div>
-          
-          <div className="order-1 lg:order-2 space-y-8">
-            <h2 className="text-3xl md:text-5xl font-semibold tracking-tight text-balance">
-              Für ein angenehmes Bauchgefühl
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              GutGuard wurde speziell für Menschen entwickelt, die regelmäßig Proteinshakes trinken und eine angenehme Verdauung unterstützen möchten. Natürliches Oreganoöl in praktischer Kapselform.
-            </p>
-            
-            <div className="grid grid-cols-2 gap-4">
-              {benefits.map((benefit, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-3 p-4 rounded-2xl bg-muted/50"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-background flex items-center justify-center">
-                    <benefit.icon className="w-5 h-5" />
-                  </div>
-                  <span className="font-medium">{benefit.label}</span>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              {facts.map(([value, label]) => (
+                <div key={label} className="rounded-[1.85rem] border border-border bg-white/70 p-5">
+                  <p className="text-3xl font-semibold">
+                    {value === '3990' ? '39,90' : value}
+                    {value === '3990' ? '€' : ''}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{label}</p>
                 </div>
               ))}
+            </div>
+          </div>
+
+          <div className="order-1 lg:order-2">
+            <div className="premium-card relative mx-auto max-w-[34rem] overflow-hidden rounded-[2.75rem] p-6 sm:p-8">
+              <div className="absolute inset-x-10 top-10 h-32 rounded-full bg-accent/10 blur-3xl" />
+              <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+                <div className="rounded-[2rem] bg-[#f3f4ed] p-6 sm:p-8">
+                  <img
+                    src="/images/gutguard-product.png"
+                    alt="GutGuard Oreganoöl-Kapseln Produktansicht"
+                    className="mx-auto h-auto w-full max-w-[18rem] object-contain"
+                  />
+                </div>
+                <div className="space-y-4">
+                  <div className="rounded-[1.5rem] bg-secondary p-4">
+                    <p className="text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                      Design System
+                    </p>
+                    <p className="mt-2 text-base leading-7 text-secondary-foreground">
+                      Off-White Flächen, schwarzer Fokus, grüne Akzente.
+                    </p>
+                  </div>
+                  <div className="rounded-[1.5rem] border border-border bg-white/75 p-4">
+                    <p className="text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                      Premium Routine
+                    </p>
+                    <p className="mt-2 text-base leading-7 text-secondary-foreground">
+                      Für Proteinshake-Trinker, die ihre Ernährung ernst nehmen.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

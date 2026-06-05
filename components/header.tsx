@@ -1,29 +1,96 @@
 'use client'
 
+import { useState } from 'react'
+import { Menu, ShoppingBag, X } from 'lucide-react'
+
+import { BrandLogo } from '@/components/brand-logo'
+import { Button } from '@/components/ui/button'
 import { useCart } from '@/lib/cart'
-import { ShoppingBag } from 'lucide-react'
+
+const navItems = [
+  { label: 'Produkt', href: '#produkt' },
+  { label: 'Wirkung', href: '#wirkung' },
+  { label: 'Vorteile', href: '#vorteile' },
+  { label: 'Bewertungen', href: '#bewertungen' },
+  { label: 'FAQ', href: '#faq' },
+]
 
 export function Header() {
   const { openCart, totalItems } = useCart()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-30 bg-background/80 backdrop-blur-md border-b border-border/50">
-      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="/" className="text-xl font-semibold tracking-tight">
-          GutGuard
-        </a>
-        <button
-          onClick={openCart}
-          className="relative p-2 hover:bg-muted rounded-full transition-colors"
-          aria-label="Warenkorb öffnen"
-        >
-          <ShoppingBag className="w-5 h-5" />
-          {totalItems > 0 && (
-            <span className="absolute -top-1 -right-1 w-5 h-5 bg-foreground text-background text-xs font-medium rounded-full flex items-center justify-center">
-              {totalItems}
-            </span>
-          )}
-        </button>
+    <header className="fixed inset-x-0 top-0 z-40">
+      <div className="site-shell pt-4">
+        <div className="premium-card flex items-center justify-between px-4 py-3 sm:px-5">
+          <a href="/" className="flex items-center">
+            <BrandLogo className="h-8 w-auto sm:h-9" />
+          </a>
+
+          <nav className="hidden items-center gap-8 lg:flex">
+            {navItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={openCart}
+              className="relative"
+              aria-label="Warenkorb öffnen"
+            >
+              <ShoppingBag className="size-5" />
+              {totalItems > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[0.65rem] font-semibold text-accent-foreground">
+                  {totalItems}
+                </span>
+              )}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={() => setIsMenuOpen((value) => !value)}
+              className="lg:hidden"
+              aria-label="Navigation öffnen"
+            >
+              {isMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            </Button>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="premium-card mt-3 px-5 py-4 lg:hidden">
+            <nav className="flex flex-col gap-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <Button
+                onClick={() => {
+                  setIsMenuOpen(false)
+                  openCart()
+                }}
+                className="mt-2 w-full"
+              >
+                Jetzt bestellen
+              </Button>
+            </nav>
+          </div>
+        )}
       </div>
     </header>
   )

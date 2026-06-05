@@ -1,23 +1,31 @@
 'use client'
 
 import { useState } from 'react'
-import { useCart } from '@/lib/cart'
-import { X, Minus, Plus, ShoppingBag } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import dynamic from 'next/dynamic'
+import { Minus, Plus, ShoppingBag, X } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+import { useCart } from '@/lib/cart'
 
 const Checkout = dynamic(() => import('./checkout'), { ssr: false })
 
 export function CartDrawer() {
-  const { items, isOpen, closeCart, updateQuantity, removeFromCart, totalPrice, clearCart } = useCart()
+  const {
+    items,
+    isOpen,
+    closeCart,
+    updateQuantity,
+    removeFromCart,
+    totalPrice,
+    clearCart,
+  } = useCart()
   const [showCheckout, setShowCheckout] = useState(false)
 
-  const formatPrice = (cents: number) => {
-    return new Intl.NumberFormat('de-DE', {
+  const formatPrice = (cents: number) =>
+    new Intl.NumberFormat('de-DE', {
       style: 'currency',
       currency: 'EUR',
     }).format(cents / 100)
-  }
 
   if (showCheckout && items.length > 0) {
     return (
@@ -38,96 +46,119 @@ export function CartDrawer() {
   return (
     <>
       <div
-        className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 transition-opacity"
+        className="fixed inset-0 z-40 bg-[#111111]/28 backdrop-blur-sm"
         onClick={closeCart}
       />
-      <div className="fixed right-0 top-0 h-full w-full max-w-md bg-background shadow-2xl z-50 flex flex-col animate-in slide-in-from-right duration-300">
-        <div className="flex items-center justify-between p-6 border-b border-border">
+      <aside className="fixed right-0 top-0 z-50 flex h-full w-full max-w-lg flex-col bg-[#f7f7f4] shadow-[0_0_70px_-20px_rgba(0,0,0,0.5)] animate-in slide-in-from-right duration-300">
+        <div className="flex items-center justify-between border-b border-border px-6 py-5">
           <div className="flex items-center gap-3">
-            <ShoppingBag className="w-5 h-5" />
-            <h2 className="text-lg font-medium tracking-tight">Warenkorb</h2>
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary">
+              <ShoppingBag className="size-5" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                Cart
+              </p>
+              <h2 className="text-xl">Deine Auswahl</h2>
+            </div>
           </div>
           <button
             onClick={closeCart}
-            className="p-2 hover:bg-muted rounded-full transition-colors"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white transition-colors hover:bg-secondary"
             aria-label="Warenkorb schließen"
           >
-            <X className="w-5 h-5" />
+            <X className="size-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-auto p-6">
+        <div className="flex-1 overflow-auto px-6 py-6">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
-              <ShoppingBag className="w-12 h-12 mb-4 opacity-50" />
-              <p>Dein Warenkorb ist leer</p>
+            <div className="premium-card flex h-full flex-col items-center justify-center gap-4 px-6 py-12 text-center">
+              <ShoppingBag className="size-10 text-muted-foreground" />
+              <div className="space-y-2">
+                <p className="text-lg">Dein Warenkorb ist noch leer.</p>
+                <p className="text-sm leading-6 text-muted-foreground">
+                  Sobald du GutGuard hinzufügst, erscheint hier dein Checkout.
+                </p>
+              </div>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {items.map((item) => (
-                <div key={item.product.id} className="flex gap-4">
-                  <div className="w-20 h-20 bg-muted rounded-xl flex items-center justify-center overflow-hidden">
+                <article
+                  key={item.product.id}
+                  className="premium-card flex gap-4 rounded-[2rem] p-4"
+                >
+                  <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[1.5rem] bg-secondary p-3">
                     <img
                       src="/images/gutguard-product.png"
                       alt={item.product.name}
-                      className="w-full h-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-medium">{item.product.name}</h3>
-                    <p className="text-sm text-muted-foreground">60 Kapseln</p>
-                    <div className="flex items-center gap-3 mt-2">
-                      <button
-                        onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                        className="p-1 hover:bg-muted rounded-full transition-colors"
-                        aria-label="Menge verringern"
-                      >
-                        <Minus className="w-4 h-4" />
-                      </button>
-                      <span className="w-8 text-center font-medium">{item.quantity}</span>
-                      <button
-                        onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                        className="p-1 hover:bg-muted rounded-full transition-colors"
-                        aria-label="Menge erhöhen"
-                      >
-                        <Plus className="w-4 h-4" />
-                      </button>
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-lg">{item.product.name}</h3>
+                        <p className="text-sm text-muted-foreground">60 Kapseln</p>
+                      </div>
                       <button
                         onClick={() => removeFromCart(item.product.id)}
-                        className="ml-auto text-muted-foreground hover:text-foreground transition-colors"
-                        aria-label="Entfernen"
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                        aria-label="Produkt entfernen"
                       >
-                        <X className="w-4 h-4" />
+                        <X className="size-4" />
                       </button>
                     </div>
+
+                    <div className="mt-auto flex items-end justify-between gap-4">
+                      <div className="mt-4 flex items-center gap-2 rounded-full border border-border bg-white px-2 py-2">
+                        <button
+                          onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                          className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                          aria-label="Menge verringern"
+                        >
+                          <Minus className="size-4" />
+                        </button>
+                        <span className="w-7 text-center font-semibold">{item.quantity}</span>
+                        <button
+                          onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                          className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+                          aria-label="Menge erhöhen"
+                        >
+                          <Plus className="size-4" />
+                        </button>
+                      </div>
+                      <p className="text-lg font-semibold">
+                        {formatPrice(item.product.priceInCents * item.quantity)}
+                      </p>
+                    </div>
                   </div>
-                  <div className="font-medium">
-                    {formatPrice(item.product.priceInCents * item.quantity)}
-                  </div>
-                </div>
+                </article>
               ))}
             </div>
           )}
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-border p-6 space-y-4">
-            <div className="flex items-center justify-between text-lg font-medium">
-              <span>Gesamt</span>
-              <span>{formatPrice(totalPrice)}</span>
+          <div className="border-t border-border px-6 py-6">
+            <div className="premium-card rounded-[2rem] p-5">
+              <div className="flex items-center justify-between">
+                <span className="text-sm uppercase tracking-[0.22em] text-muted-foreground">
+                  Gesamt
+                </span>
+                <span className="text-2xl font-semibold">{formatPrice(totalPrice)}</span>
+              </div>
+              <Button onClick={() => setShowCheckout(true)} size="lg" className="mt-5 w-full">
+                Sicher zur Kasse
+              </Button>
+              <p className="mt-3 text-center text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                Secure checkout powered by Stripe
+              </p>
             </div>
-            <Button
-              onClick={() => setShowCheckout(true)}
-              className="w-full h-14 text-base font-medium rounded-full"
-            >
-              Zur Kasse
-            </Button>
-            <p className="text-xs text-center text-muted-foreground">
-              Sichere Zahlung mit Stripe
-            </p>
           </div>
         )}
-      </div>
+      </aside>
     </>
   )
 }

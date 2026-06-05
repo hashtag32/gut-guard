@@ -1,19 +1,22 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 import './globals.css'
 import { CartProvider } from '@/lib/cart'
 
-const inter = Inter({
-  variable: '--font-inter',
+const manrope = Manrope({
+  variable: '--font-manrope',
   subsets: ['latin'],
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://gut-guard-six.vercel.app'),
-  title: 'GutGuard | Premium Oreganoöl-Kapseln',
+  title: {
+    default: 'GutGuard | Protein rein. Wohlfühlen bleibt.',
+    template: '%s | GutGuard',
+  },
   description:
-    'Premium Oreganoöl-Kapseln für moderne Gesundheit. Minimalistisch, vertrauenswürdig und made for everyday fitness.',
+    'Die Oreganoöl-Kapsel für Menschen, die regelmäßig Proteinshakes trinken. Premium, minimalistisch und für moderne Fitness-Routinen gemacht.',
   keywords: ['GutGuard', 'Oreganoöl', 'Nahrungsergänzung', 'Fitness', 'Gesundheit', 'Premium'],
   authors: [{ name: 'GutGuard' }],
   manifest: '/manifest.json',
@@ -25,9 +28,9 @@ export const metadata: Metadata = {
     apple: '/brand/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'GutGuard | Premium Oreganoöl-Kapseln',
+    title: 'Protein rein. Wohlfühlen bleibt.',
     description:
-      'Minimalistische, vertrauenswürdige Oreganoöl-Kapseln für moderne Gesundheit.',
+      'Premium Oreganoöl-Kapseln für Menschen, die regelmäßig Proteinshakes trinken.',
     type: 'website',
     locale: 'de_DE',
     url: '/',
@@ -45,10 +48,11 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: ['/brand/og-image.png'],
   },
+  category: 'health',
 }
 
 export const viewport: Viewport = {
-  themeColor: '#111111',
+  themeColor: '#f7f7f4',
   width: 'device-width',
   initialScale: 1,
 }
@@ -59,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" className={`${inter.variable} bg-background`}>
+    <html lang="de" className={`${manrope.variable} bg-background`}>
       <body className="font-sans antialiased">
         <CartProvider>
           {children}
