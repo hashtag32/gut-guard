@@ -10,22 +10,45 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'GutGuard | Oreganoöl-Kapseln für Proteinshake-Trinker',
+  metadataBase: new URL('https://gut-guard-six.vercel.app'),
+  title: 'GutGuard | Premium Oreganoöl-Kapseln',
   description:
-    'Premium Oreganoöl-Kapseln für Menschen, die regelmäßig Proteinshakes trinken. Unterstützt eine angenehme Verdauung. Natürlich. Einfach. Täglich.',
-  keywords: ['GutGuard', 'Oreganoöl', 'Proteinshake', 'Verdauung', 'Nahrungsergänzung', 'Fitness'],
+    'Premium Oreganoöl-Kapseln für moderne Gesundheit. Minimalistisch, vertrauenswürdig und made for everyday fitness.',
+  keywords: ['GutGuard', 'Oreganoöl', 'Nahrungsergänzung', 'Fitness', 'Gesundheit', 'Premium'],
   authors: [{ name: 'GutGuard' }],
+  manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/brand/favicon.svg', type: 'image/svg+xml' },
+      { url: '/brand/favicon.ico', type: 'image/x-icon' },
+    ],
+    apple: '/brand/apple-touch-icon.png',
+  },
   openGraph: {
-    title: 'GutGuard | Protein rein. Wohlfühlen bleibt.',
+    title: 'GutGuard | Premium Oreganoöl-Kapseln',
     description:
-      'Die Oreganoöl-Kapsel für Menschen, die regelmäßig Proteinshakes trinken.',
+      'Minimalistische, vertrauenswürdige Oreganoöl-Kapseln für moderne Gesundheit.',
     type: 'website',
     locale: 'de_DE',
+    url: '/',
+    siteName: 'GutGuard',
+    images: [
+      {
+        url: '/brand/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'GutGuard Premium Brand Visual',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/brand/og-image.png'],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#111111',
   width: 'device-width',
   initialScale: 1,
 }
